@@ -1,0 +1,54 @@
+{
+    "method": {
+        "classes": [
+            "GET",
+            "POST"
+        ],
+        "mapping": {
+            "GET": 0,
+            "POST": 1
+        }
+    },
+    "path": {
+        "classes": [
+            "/",
+            "/1",
+            "/456",
+            "/5",
+            "/7",
+            "/abc",
+            "/admin",
+            "/ancd",
+            "/f",
+            "/favicon.ico",
+            "/k"
+        ],
+        "mapping": {
+            "/": 0,
+            "/1": 1,
+            "/456": 2,
+            "/5": 3,
+            "/7": 4,
+            "/abc": 5,
+            "/admin": 6,
+            "/ancd": 7,
+            "/f": 8,
+            "/favicon.ico": 9,
+            "/k": 10
+        }
+    },
+    "user_agent": {
+        "classes": [
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36",
+            "PostmanRuntime/7.51.1"
+        ],
+        "mapping": {
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36": 0,
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0": 1,
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36": 2,
+            "PostmanRuntime/7.51.1": 3
+        }
+    }
+}

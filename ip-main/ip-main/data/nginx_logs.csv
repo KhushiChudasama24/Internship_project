@@ -1,0 +1,2 @@
+ip,timestamp,method,url,http_version,status,size,user_agent
+127.0.0.1,14/Apr/2026:14:30:01 +0000,GET,/,HTTP/1.1,200,612,Mozilla/5.0
