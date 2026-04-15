@@ -10,7 +10,6 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from fastapi_backend.database import SessionLocal
 from fastapi_backend.models import Log
 
-
 # =========================
 # LOAD CSV
 # =========================
@@ -76,6 +75,9 @@ print(df['anomaly'].value_counts())
 # INSERT INTO DATABASE
 # =========================
 db = SessionLocal()
+
+db.query(Log).delete()
+db.commit()
 
 for _, row in df.iterrows():
     log = Log(
