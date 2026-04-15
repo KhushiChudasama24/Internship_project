@@ -78,34 +78,38 @@ async def get_results():
 
     return result
 
+import subprocess
+import os
 
-# @app.get("/results")
-# async def get_results():
-#     csv_path = os.path.join(os.path.dirname(__file__), '..', 'data', 'nginx_logs.csv')
-#     csv_path = os.path.abspath(csv_path)
+@app.get("/run-detection")
+async def run_detection():
+    try:
+        base_dir = os.path.dirname(__file__)
 
-#     df = pd.read_csv(csv_path)  # ✅ FIXED
+        parse_path = os.path.abspath(os.path.join(base_dir, "..", "data", "parse_logs.py"))
+        process_path = os.path.abspath(os.path.join(base_dir, "..", "data", "process_csv.py"))
 
-#     df["status"] = pd.to_numeric(df["status"], errors="coerce")
-#     df["size"] = pd.to_numeric(df["size"], errors="coerce")
+        python_path = r"C:\Users\Khushi Chudasama\Downloads\Main_Project\ip-main\ip-main\venv\Scripts\python.exe"
 
-#     df = df.fillna(0)
+        parse = subprocess.run(
+            [python_path, parse_path],
+            capture_output=True,
+            text=True
+        )
 
-#     features = df[EXPECTED_FEATURES]
+        process = subprocess.run(
+            [python_path, process_path],
+            capture_output=True,
+            text=True
+        )
 
-#     preds = model.predict(features)
+        return {
+            "status": "success",
+            "parse_stdout": parse.stdout,
+            "parse_error": parse.stderr,
+            "process_stdout": process.stdout,
+            "process_error": process.stderr
+        }
 
-#     # Restore method
-#     df["method"] = df["method_original"]
-
-#     df["anomaly"] = preds == -1
-
-#     return df.head(100).to_dict(orient="records")
-
-
-
-
-
-
-
-
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
