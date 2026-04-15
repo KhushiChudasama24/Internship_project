@@ -1,0 +1,552 @@
+/* ============================================
+   ANOMALY DETECTION SYSTEM — LIGHT PRO THEME
+   Fonts: 'DM Sans' (body) + 'DM Mono' (data)
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+/* ─── Reset ─────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Design Tokens ─────────────────────────── */
+:root {
+  /* Surfaces */
+  --bg-page:        #f0f4f8;
+  --bg-surface:     #ffffff;
+  --bg-surface-alt: #f7f9fc;
+  --bg-header:      #ffffff;
+
+  /* Brand */
+  --brand:          #1a56db;
+  --brand-light:    #ebf0fe;
+  --brand-mid:      #3b71eb;
+  --brand-dark:     #1239a6;
+
+  /* Semantic */
+  --success:        #0d7a4e;
+  --success-bg:     #ecfdf5;
+  --success-border: #a7f3d0;
+  --danger:         #c81e1e;
+  --danger-bg:      #fff5f5;
+  --danger-border:  #fecaca;
+  --warning:        #92400e;
+  --warning-bg:     #fffbeb;
+  --info-bg:        #eff6ff;
+
+  /* Text */
+  --text-1:         #0f172a;
+  --text-2:         #475569;
+  --text-3:         #94a3b8;
+  --text-inverse:   #ffffff;
+
+  /* Borders */
+  --border-soft:    #e2e8f0;
+  --border-mid:     #cbd5e1;
+  --border-strong:  #94a3b8;
+
+  /* Shadows */
+  --shadow-xs:  0 1px 2px rgba(15,23,42,0.05);
+  --shadow-sm:  0 2px 8px rgba(15,23,42,0.08);
+  --shadow-md:  0 4px 20px rgba(15,23,42,0.10);
+  --shadow-lg:  0 8px 32px rgba(15,23,42,0.12);
+
+  /* Radius */
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   14px;
+  --r-xl:   18px;
+
+  /* Motion */
+  --ease:   cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 0.15s;
+  --t-base: 0.22s;
+}
+
+/* ─── Base ───────────────────────────────────── */
+html, body {
+  background: var(--bg-page);
+  color: var(--text-1);
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ─── Subtle dot grid background ────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Fade-in animation ──────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════════════════════
+   DASHBOARD PAGE
+   ════════════════════════════════════════════ */
+
+/* ─── Layout ────────────────────────────────── */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 32px 72px;
+  animation: fadeUp 0.5s var(--ease) both;
+}
+
+/* ─── Page Header ───────────────────────────── */
+.title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5px;
+  left: 0;
+  width: 56px;
+  height: 2.5px;
+  background: var(--brand);
+  border-radius: 2px;
+}
+
+/* ─── Stat Card Grid ────────────────────────── */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+/* ─── Stat Card ─────────────────────────────── */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 26px 24px 22px;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  box-shadow: var(--shadow-xs);
+  transition:
+    transform var(--t-base) var(--ease),
+    box-shadow var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease);
+  animation: fadeUp 0.5s var(--ease) both;
+}
+
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.12s; }
+.card:nth-child(3) { animation-delay: 0.19s; }
+
+/* Colored left rail */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 16px; bottom: 16px; left: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--brand);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-mid);
+}
+
+/* Green card */
+.card.green::before { background: var(--success); }
+.card.green:hover { box-shadow: 0 6px 24px rgba(13,122,78,0.12); }
+.card.green h2 { color: var(--success); }
+
+/* Red card */
+.card.red::before { background: var(--danger); }
+.card.red:hover { box-shadow: 0 6px 24px rgba(200,30,30,0.12); }
+.card.red h2 { color: var(--danger); }
+
+/* Corner icon area */
+.card::after {
+  content: '';
+  position: absolute;
+  top: 16px; right: 20px;
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--brand-light);
+  opacity: 0.7;
+}
+
+.card.green::after { background: var(--success-bg); }
+.card.red::after   { background: var(--danger-bg);  }
+
+/* Card labels */
+.card h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 10px;
+}
+
+/* Card values */
+.card h2 {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--brand);
+  letter-spacing: -0.03em;
+  animation: countUp 0.5s var(--ease) both;
+  animation-delay: 0.3s;
+}
+
+/* ─── Chart Container ───────────────────────── */
+.chart-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+/* ─── Chart Panel ───────────────────────────── */
+.chart-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 24px 24px 20px;
+  position: relative;
+  box-shadow: var(--shadow-xs);
+  transition:
+    transform var(--t-base) var(--ease),
+    box-shadow var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease);
+  animation: fadeUp 0.5s var(--ease) both;
+}
+
+.chart-box:nth-child(1) { animation-delay: 0.22s; }
+.chart-box:nth-child(2) { animation-delay: 0.30s; }
+
+.chart-box:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-mid);
+}
+
+/* Chart heading */
+.chart-box h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-box h3::before {
+  content: '';
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  background: var(--brand);
+  flex-shrink: 0;
+}
+
+/* Constrain chart height */
+.chart-box canvas {
+  max-height: 280px;
+}
+
+/* ════════════════════════════════════════════
+   RESULTS PAGE
+   ════════════════════════════════════════════ */
+
+/* ─── Results Wrapper ───────────────────────── */
+.results-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 32px 72px;
+  animation: fadeUp 0.5s var(--ease) both;
+}
+
+/* ─── Results Title ─────────────────────────── */
+.results-container h1 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1.5px solid var(--border-soft);
+  position: relative;
+}
+
+.results-container h1::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5px; left: 0;
+  width: 48px; height: 2.5px;
+  background: var(--brand);
+  border-radius: 2px;
+}
+
+/* ─── Table Shell ───────────────────────────── */
+.table-wrapper {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  animation: fadeUp 0.5s 0.08s var(--ease) both;
+}
+
+/* ─── Table Base ────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  border: none !important;
+}
+
+/* ─── Table Head ────────────────────────────── */
+thead tr {
+  background: var(--bg-surface-alt);
+  border-bottom: 1.5px solid var(--border-soft);
+}
+
+thead th {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: 13px 18px;
+  text-align: left;
+  white-space: nowrap;
+  border: none;
+  position: relative;
+  user-select: none;
+  cursor: default;
+  transition: color var(--t-fast) var(--ease);
+}
+
+thead th:hover {
+  color: var(--text-1);
+}
+
+/* Subtle column dividers */
+thead th:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 28%; bottom: 28%;
+  width: 1px;
+  background: var(--border-soft);
+}
+
+/* ─── Body Rows ─────────────────────────────── */
+tbody tr {
+  border-bottom: 1px solid var(--border-soft);
+  transition:
+    background var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+  cursor: default;
+}
+
+tbody tr:last-child { border-bottom: none; }
+
+/* Normal row */
+tbody tr.row-normal {
+  background: var(--bg-surface);
+}
+tbody tr.row-normal:hover {
+  background: var(--info-bg);
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+
+/* Anomaly row */
+tbody tr.row-anomaly {
+  background: #fffcfc;
+}
+tbody tr.row-anomaly:hover {
+  background: var(--danger-bg);
+  box-shadow: inset 3px 0 0 var(--danger);
+}
+
+/* Striped rows */
+tbody tr.row-normal:nth-child(even) {
+  background: var(--bg-surface-alt);
+}
+tbody tr.row-anomaly:nth-child(even) {
+  background: #fef9f9;
+}
+
+/* ─── Table Cells ───────────────────────────── */
+tbody td {
+  padding: 12px 18px;
+  color: var(--text-1);
+  font-size: 0.88rem;
+  font-weight: 400;
+  border: none;
+  vertical-align: middle;
+  transition: color var(--t-fast) var(--ease);
+}
+
+/* Status — mono, colored by range */
+tbody td:first-child {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--brand-dark);
+}
+
+/* Size — muted mono */
+tbody td:nth-child(2) {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+
+/* ─── Method Badge ───────────────────────────── */
+.method-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--r-sm);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  background: var(--brand-light);
+  color: var(--brand-dark);
+  border: 1px solid #c7d7fb;
+}
+
+/* ─── Anomaly Status Badge ───────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.badge::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.badge.badge-normal {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+
+.badge.badge-anomaly {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+/* ─── Empty State ───────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 72px 24px;
+  color: var(--text-3);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+}
+
+.empty-state::before {
+  content: '';
+  display: block;
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--bg-surface-alt);
+  border: 1.5px solid var(--border-soft);
+  margin: 0 auto 16px;
+}
+
+/* ─── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-page); }
+::-webkit-scrollbar-thumb {
+  background: var(--border-mid);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--brand); }
+
+/* ─── Focus Ring ────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* ─── Responsive ────────────────────────────── */
+@media (max-width: 900px) {
+  .chart-container { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .container,
+  .results-container {
+    padding: 24px 16px 48px;
+  }
+  .card-container { grid-template-columns: 1fr; }
+  .card h2 { font-size: 2rem; }
+  .table-wrapper { overflow-x: auto; }
+  thead th, tbody td { padding: 10px 12px; }
+}
+
+@media (max-width: 480px) {
+  .chart-container { grid-template-columns: 1fr; }
+}
